@@ -244,15 +244,22 @@
     line-height: 1.35; margin: .3em .3em .15em;
   }
   .arrow {
-    width: 14px; height: 14px; margin: .55em auto 0;
-    border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
-    transform: rotate(45deg); opacity: 0;
+    appearance: none; border: 0; background: transparent; color: inherit;
+    display: block; width: 44px; height: 44px; margin: .15em auto 0; padding: 0;
+    cursor: pointer; opacity: 0; pointer-events: none;
   }
-  .arrow.in { opacity: 1; filter: none; animation: bob 1.25s ease-in-out infinite; }
+  .arrow-chevron {
+    display: block; width: 14px; height: 14px; margin: 10px auto 0;
+    border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .arrow.in { opacity: 1; filter: none; pointer-events: auto; }
+  .arrow.in .arrow-chevron { animation: bob 1.25s ease-in-out infinite; }
   @keyframes bob {
     0%, 100% { transform: rotate(45deg) translate(0, 0); }
     50% { transform: rotate(45deg) translate(4px, 4px); }
   }
+  #date { scroll-margin-top: 72px; }
   h2 {
     font-family: var(--serif); font-weight: 600; font-size: 32px;
     text-align: center; margin: 8px 0 6px; color: var(--wine);
@@ -263,8 +270,8 @@
   .reveal { opacity: 0; filter: blur(3px); transform: translateY(8px); }
   .awake .reveal { animation: lineIn .8s ease forwards; }
   section.hold, section.hold * { animation-play-state: paused !important; }
-  .assembly { position: relative; min-height: 150px; margin-top: 6px; }
-  .assembly.is-open { padding-bottom: 86px; }
+  .assembly { position: relative; min-height: 168px; margin-top: 6px; touch-action: none; }
+  .assembly.is-open { padding-bottom: 128px; }
   .rod {
     height: 12px; border-radius: 8px; position: relative;
     background: linear-gradient(#f8e7c1, #b8924a 46%, #f6e4bc 54%, #8a6a32);
@@ -303,23 +310,24 @@
   .date-month { font-family: var(--serif); font-style: italic; font-size: 22px; margin: 0; }
   .date-time { margin: 8px 0 0; font-weight: 600; font-size: 14px; }
   #tassel {
-    position: absolute; left: 50%; top: 46px; transform: translateX(-50%);
-    width: 44px; min-height: 64px; border: 0; background: transparent; padding: 0;
-    cursor: grab; touch-action: none; z-index: 3;
+    position: absolute; left: 50%; top: 22px; transform: translateX(-50%);
+    width: 148px; min-height: 120px; border: 0; background: transparent; padding: 0;
+    cursor: grab; touch-action: none; z-index: 4;
   }
   #tassel:active { cursor: grabbing; }
-  #tassel .cord { width: 2px; height: 16px; margin: 0 auto; background: var(--gold-deep); }
+  #tassel .cord { width: 2px; height: 28px; margin: 0 auto; background: #8a6a32; }
   #tassel .knot {
-    width: 12px; height: 12px; border-radius: 50%; margin: 0 auto;
-    background: radial-gradient(circle at 35% 35%, #f8e7c1, #a8843f);
+    width: 14px; height: 14px; border-radius: 50%; margin: 0 auto;
+    background: radial-gradient(circle at 35% 35%, #f8e7c1, #8a6a32);
+    box-shadow: 0 1px 2px rgba(80,40,10,.35);
   }
   #tassel .skirt {
-    width: 22px; height: 30px; margin: 0 auto;
-    background: linear-gradient(#f0d7a2, #8a6a32);
-    clip-path: polygon(8% 0, 92% 0, 78% 100%, 22% 100%);
+    width: 26px; height: 36px; margin: 0 auto;
+    background: linear-gradient(#f3e0a8, #7a5a28);
+    clip-path: polygon(6% 0, 94% 0, 76% 100%, 24% 100%);
   }
   .finger {
-    position: absolute; left: calc(50% + 28px); top: 86px; width: 36px; z-index: 3;
+    position: absolute; left: 86px; top: 42px; width: 40px; pointer-events: none;
     animation: pullHint 1.25s ease-in-out infinite;
   }
   .finger.hide { display: none; }
@@ -569,7 +577,9 @@
         <p class="name" id="brideName" aria-hidden="true"></p>
         <p class="lineage line" id="lineDaughter">Daughter of Mr Manish &amp; Mrs Manisha Sanghvi</p>
         <p class="invite line" id="lineInvite">Aapke pyaar aur aashirwad se yeh pal poora hoga.</p>
-        <div class="arrow" id="lineArrow" aria-hidden="true"></div>
+        <button type="button" class="arrow" id="lineArrow" aria-label="Scroll to Save the Date">
+          <span class="arrow-chevron" aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </section>
@@ -596,10 +606,10 @@
       </div>
       <button type="button" id="tassel" aria-labelledby="pullHint" aria-expanded="false">
         <span class="cord"></span><span class="knot"></span><span class="skirt"></span>
+        <span class="finger" id="finger" aria-hidden="true">
+          <svg viewBox="0 0 48 64"><path d="M28 6c-3 0-5 3-5 7v14h-3c-3 0-6 3-6 7v10c0 8 6 14 14 14h2c8 0 13-6 13-14V20c0-5-3-7-7-7-1.4 0-2.8.4-4 1.2V13c0-4-2-7-4-7z" fill="#f6e4bc" stroke="#6e1f2f" stroke-width="1.6"/><path d="M24 10c1.2 0 2 1.6 2 3.2V20" fill="none" stroke="#6e1f2f" stroke-width="1.2"/></svg>
+        </span>
       </button>
-      <div class="finger" id="finger" aria-hidden="true">
-        <svg viewBox="0 0 48 64"><path d="M28 6c-3 0-5 3-5 7v14h-3c-3 0-6 3-6 7v10c0 8 6 14 14 14h2c8 0 13-6 13-14V20c0-5-3-7-7-7-1.4 0-2.8.4-4 1.2V13c0-4-2-7-4-7z" fill="#f6e4bc" stroke="#6e1f2f" stroke-width="1.6"/><path d="M24 10c1.2 0 2 1.6 2 3.2V20" fill="none" stroke="#6e1f2f" stroke-width="1.2"/></svg>
-      </div>
     </div>
     <p class="count" id="count" aria-hidden="true">— days · — hrs · — min · — sec</p>
     <p class="sr-only" id="countText">Countdown to pheras on Sunday, 14 March 2027, 8:00 PM India time.</p>
@@ -668,7 +678,7 @@
   <section id="closing" data-hold class="hold">
     <div class="medallion reveal"><svg aria-hidden="true"><use href="#ganesh"/></svg></div>
     <p class="closer reveal">We can't wait to celebrate with you</p>
-    <p class="families reveal">With love, the Shah families</p>
+    <p class="families reveal">With love, The Shah &amp; Sanghvi families</p>
     <p class="bye reveal">Aashirwad banaye rakhna — milte hain shaadi mein.</p>
   </section>
 </main>
@@ -1477,8 +1487,6 @@
   let pull = 0;
   let openedScroll = false;
   let draggingTassel = false;
-  let movedTassel = 0;
-  let suppressClick = false;
 
   function measurePaper() {
     const paper = $("#paper");
@@ -1491,61 +1499,109 @@
 
   function renderPull(animate) {
     const paper = $("#paper");
-    paper.style.transition = animate ? "height .7s cubic-bezier(.22,.8,.3,1)" : "none";
+    paper.style.transition = animate ? "height .75s cubic-bezier(.22,.8,.3,1)" : "none";
     paper.style.height = pull + "px";
     paper.classList.toggle("open-edge", pull > 8);
     const tassel = $("#tassel");
-    tassel.style.transition = animate ? "top .7s cubic-bezier(.22,.8,.3,1)" : "none";
-    tassel.style.top = (46 + pull) + "px";
+    tassel.style.transition = animate ? "top .75s cubic-bezier(.22,.8,.3,1)" : "none";
+    tassel.style.top = (22 + pull) + "px";
   }
 
   function openScroll() {
     if (openedScroll) return;
+    measurePaper();
+    const paper = $("#paper");
+    if (fullH < 80) {
+      paper.style.height = "auto";
+      fullH = paper.scrollHeight || 260;
+    }
+    const from = paper.getBoundingClientRect().height;
     openedScroll = true;
     $("#finger").classList.add("hide");
     $(".assembly").classList.add("is-open");
     $("#tassel").setAttribute("aria-expanded", "true");
+    paper.style.transition = "none";
+    paper.style.height = from + "px";
+    paper.classList.add("open-edge");
+    void paper.offsetHeight;
     pull = fullH;
     renderPull(true);
-    const r = $("#paper").getBoundingClientRect();
-    burst("confetti", r.left + r.width / 2, r.top + 40);
+    const r = paper.getBoundingClientRect();
+    burst("confetti", r.left + r.width / 2, r.top + 30);
   }
 
   function closeScroll() {
     pull = 0;
     renderPull(true);
+    if (!openedScroll) $("#finger").classList.remove("hide");
   }
 
   function bindTassel() {
     const tassel = $("#tassel");
-    tassel.addEventListener("pointerdown", (e) => {
-      if (openedScroll) return;
+    const zone = $(".assembly");
+    let startY = 0;
+    let startPull = 0;
+    let active = false;
+    let moved = 0;
+    let swallowClick = false;
+
+    zone.addEventListener("pointerdown", (e) => {
+      if (openedScroll || e.button > 0) return;
+      active = true;
       draggingTassel = true;
-      movedTassel = 0;
-      tassel.setPointerCapture(e.pointerId);
-      tassel.dataset.y = String(e.clientY);
-      tassel.dataset.pull = String(pull);
-      $("#finger").classList.add("hide");
+      moved = 0;
+      startY = e.clientY;
+      measurePaper();
+      startPull = pull;
+      if (zone.setPointerCapture) zone.setPointerCapture(e.pointerId);
     });
-    tassel.addEventListener("pointermove", (e) => {
-      if (!draggingTassel || openedScroll) return;
-      const dy = e.clientY - Number(tassel.dataset.y);
-      movedTassel = Math.max(movedTassel, Math.abs(dy));
-      pull = Math.max(0, Math.min(fullH, Number(tassel.dataset.pull) + dy));
+    zone.addEventListener("pointermove", (e) => {
+      if (!active || openedScroll) return;
+      const dy = e.clientY - startY;
+      moved = Math.max(moved, Math.abs(dy));
+      if (moved < 6) return;
+      $("#finger").classList.add("hide");
+      pull = Math.max(0, Math.min(fullH, startPull + Math.max(0, dy)));
       renderPull(false);
     });
-    tassel.addEventListener("pointerup", () => {
-      if (!draggingTassel) return;
+    function endDrag() {
+      if (!active) return;
+      active = false;
       draggingTassel = false;
-      if (movedTassel >= 8) {
-        suppressClick = true;
-        if (pull > fullH * 0.42) openScroll();
-        else closeScroll();
+      if (openedScroll) return;
+      if (moved < 12 || pull > Math.max(36, fullH * 0.18)) openScroll();
+      else {
+        swallowClick = true;
+        closeScroll();
+      }
+    }
+    zone.addEventListener("pointerup", endDrag);
+    zone.addEventListener("pointercancel", endDrag);
+    zone.addEventListener("click", () => {
+      if (swallowClick) { swallowClick = false; return; }
+      openScroll();
+    });
+    zone.addEventListener("wheel", (e) => {
+      if (openedScroll || e.deltaY <= 0) return;
+      e.preventDefault();
+      openScroll();
+    }, { passive: false });
+    tassel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openScroll();
       }
     });
-    tassel.addEventListener("click", () => {
-      if (suppressClick) { suppressClick = false; return; }
-      openScroll();
+    document.addEventListener("keydown", (e) => {
+      if (openedScroll || (e.key !== "ArrowDown" && e.key !== "PageDown")) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const box = zone.getBoundingClientRect();
+      if (box.top < window.innerHeight * 0.72 && box.bottom > 48) {
+        e.preventDefault();
+        tassel.focus();
+        openScroll();
+      }
     });
   }
 
@@ -1817,6 +1873,9 @@
 
   document.addEventListener("animationend", (e) => {
     if (e.animationName === "lineIn" || e.animationName === "letterIn") e.target.style.filter = "none";
+  });
+  $("#lineArrow").addEventListener("click", () => {
+    $("#date").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   $("#openBook").addEventListener("click", openBook);
   $("#audioBtn").addEventListener("click", toggleMusic);
