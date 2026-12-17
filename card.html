@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6e1f2f">
+<title>Saprem &amp; Prachi · 13–14 March 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #6e1f2f;
+    --ink: #4a1522;
+    --gold: #b8893e;
+    --gold-soft: #e6c98a;
+    --cream: #fbf6ef;
+    --serif: "Cormorant Garamond", Palatino, "Palatino Linotype", serif;
+    --sans: Montserrat, "Gill Sans", "Trebuchet MS", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(80% 40% at 50% 0%, rgba(230,201,138,.22), transparent 55%),
+      #5c1830;
+    padding: 18px 12px calc(22px + env(safe-area-inset-bottom));
+  }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+  .stage {
+    width: min(460px, 100%);
+    margin: 0 auto;
+  }
+  .card {
+    position: relative;
+    background:
+      radial-gradient(90% 40% at 50% 0%, rgba(230,201,138,.18), transparent 60%),
+      var(--cream);
+    color: var(--ink);
+    padding: 22px 18px 26px;
+    box-shadow:
+      0 0 0 1px #d7b56a,
+      0 0 0 7px #6e1f2f,
+      0 0 0 8px #e6c98a,
+      0 22px 40px rgba(40,8,16,.4);
+  }
+  .inner {
+    border: 1px solid rgba(184,137,62,.85);
+    padding: 22px 16px 18px;
+    position: relative;
+  }
+  .inner:before, .inner:after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--gold);
+  }
+  .inner:before { top: 6px; left: 6px; border-right: 0; border-bottom: 0; }
+  .inner:after { top: 6px; right: 6px; border-left: 0; border-bottom: 0; }
+  .corner-b, .corner-br {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--gold);
+    pointer-events: none;
+  }
+  .corner-b { left: 6px; bottom: 6px; border-right: 0; border-top: 0; }
+  .corner-br { right: 6px; bottom: 6px; border-left: 0; border-top: 0; }
+  .bless {
+    margin: 0;
+    text-align: center;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--wine);
+  }
+  .ganesh {
+    width: 64px;
+    height: 72px;
+    display: block;
+    margin: 6px auto 2px;
+  }
+  .eyebrow {
+    margin: 8px 0 0;
+    text-align: center;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(40px, 11vw, 54px);
+    line-height: .95;
+    text-align: center;
+    margin: 6px 0 0;
+    color: var(--wine);
+  }
+  h1 span {
+    display: block;
+    font-style: italic;
+    font-size: .55em;
+    margin: 2px 0;
+  }
+  .parents, .invite, .families, .bye {
+    text-align: center;
+    margin: 0;
+  }
+  .parents {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .rule {
+    width: 72px;
+    height: 1px;
+    margin: 14px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border: 0;
+  }
+  .invite {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 0 8px;
+  }
+  .when {
+    margin: 12px 0 0;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--wine);
+  }
+  .functions {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .functions li {
+    border: 1px solid rgba(184,137,62,.55);
+    padding: 10px 12px 11px;
+    text-align: center;
+    background: rgba(255,250,244,.65);
+  }
+  .functions h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    margin: 0;
+    color: var(--wine);
+  }
+  .functions p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .venue {
+    margin-top: 16px;
+    text-align: center;
+  }
+  .venue h2 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--wine);
+  }
+  .venue p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  .map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--wine);
+    color: #fffaf4;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .map:focus-visible { outline-color: var(--gold-soft); }
+  .families {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    margin-top: 16px;
+    color: var(--wine);
+  }
+  .bye {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .marks {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+  }
+  .marks svg { width: 36px; height: 28px; display: block; }
+  @media print {
+    body { background: white; padding: 0; }
+    .card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <article class="card">
+      <div class="inner">
+        <span class="corner-b" aria-hidden="true"></span>
+        <span class="corner-br" aria-hidden="true"></span>
+        <p class="bless">Shri Ganeshaya Namah</p>
+        <svg class="ganesh" viewBox="0 0 80 90" aria-hidden="true">
+          <circle cx="40" cy="46" r="28" fill="none" stroke="#b8893e" stroke-width="1.2"/>
+          <g fill="none" stroke="#6e1f2f" stroke-width="1.3" stroke-linecap="round">
+            <path d="M40 22l3 6-3-1.5-3 1.5z" fill="#b8893e" stroke="none"/>
+            <path d="M28 36c4-8 20-8 24 0"/>
+            <path d="M22 48c-4 2-6 8-3 12"/>
+            <path d="M58 48c4 2 6 8 3 12"/>
+            <path d="M26 46c2-12 8-18 14-18s12 6 14 18c-1 10-6 16-14 17-8-1-13-7-14-17z"/>
+            <path d="M36 62c2 6 6 10 10 12"/>
+            <path d="M30 70c4 4 16 4 20 0"/>
+          </g>
+        </svg>
+        <p class="eyebrow">Together with their families</p>
+        <h1>Saprem <span>&amp;</span> Prachi</h1>
+        <p class="parents">Son of Mr. Mukesh &amp; Mrs Shalini Shah</p>
+        <p class="parents">Daughter of Mr Manish &amp; Mrs Manisha Sanghvi</p>
+        <hr class="rule">
+        <p class="invite">Aapke pyaar aur aashirwad se yeh pal poora hoga.</p>
+        <p class="when">13–14 March 2027</p>
+        <ol class="functions">
+          <li>
+            <h2>Carnival</h2>
+            <p>Saturday, 13 March 2027</p>
+            <p class="note">Time, dress code aur colour jald share karenge.</p>
+          </li>
+          <li>
+            <h2>Sangeet</h2>
+            <p>Saturday, 13 March 2027</p>
+            <p class="note">Time, dress code aur colour jald share karenge.</p>
+          </li>
+          <li>
+            <h2>Marriage &amp; Reception</h2>
+            <p>Sunday, 14 March 2027 · 8:00 PM</p>
+            <p class="note">Baaki details jald share karenge.</p>
+          </li>
+        </ol>
+        <section class="venue">
+          <h2>Venue</h2>
+          <p>Wood Stock Acres Villas and Resorts<br>
+            Chena Village, Thane-Ghodbunder Road<br>
+            Behind Golden Valley Resort, Versova<br>
+            Thane, Maharashtra 401107</p>
+          <a class="map" href="https://maps.app.goo.gl/CuHMbVq1fa66xfPw8" target="_blank" rel="noopener noreferrer">Open the map</a>
+        </section>
+        <hr class="rule">
+        <p class="families">With love, The Shah &amp; Sanghvi families</p>
+        <p class="bye">Aashirwad banaye rakhna — milte hain shaadi mein.</p>
+        <div class="marks" aria-hidden="true">
+          <svg viewBox="0 0 64 48"><circle cx="24" cy="26" r="12" fill="none" stroke="#b8893e" stroke-width="2"/><circle cx="40" cy="26" r="12" fill="none" stroke="#6e1f2f" stroke-width="2"/></svg>
+          <svg viewBox="0 0 64 48"><path fill="#6e1f2f" d="M4 30c8-1 14-10 18-10 2 6 6 8 10 6-5 2-8 0-9 4 5-1 12 1 14 6C24 33 12 33 4 30z"/><path fill="#6e1f2f" d="M60 30c-8-1-14-10-18-10-2 6-6 8-10 6 5 2 8 0 9 4-5-1-12 1-14 6 13-3 25-3 33-6z"/></svg>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
